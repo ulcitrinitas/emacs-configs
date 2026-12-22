@@ -45,6 +45,7 @@
 - [[#org-mode][org mode]]
   - [[#tabela-de-conteúdos][tabela de conteúdos]]
   - [[#org-roam][org roam]]
+  - [[#org-roam-ui][org roam ui]]
 - [[#tangle-automático][tangle automático]]
 
 * lexical binding
@@ -910,6 +911,22 @@ Cliente nativo do emacs para lsp
   ;; Melhora a visualização do buffer de backlinks (se usar Org-roam v2)
   (setq org-roam-node-display-template
         (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag))))
+
+#+END_SRC
+
+** org roam ui
+#+BEGIN_SRC emacs-lisp
+
+(use-package org-roam-ui
+  :ensure t
+  :after org-roam
+  ;; Opcional: descomente a linha abaixo se quiser que o servidor inicie junto com o Emacs
+  ;; :hook (after-init . org-roam-ui-mode)
+  :config
+  (setq org-roam-ui-sync-theme t          ;; Sincroniza as cores com o seu tema do Emacs
+        org-roam-ui-follow t              ;; O grafo acompanha a nota que você estiver editando
+        org-roam-ui-update-on-save t      ;; Atualiza o grafo automaticamente ao salvar uma nota
+        org-roam-ui-open-on-start t))     ;; Abre a aba no navegador ao iniciar o modo
 
 #+END_SRC
 

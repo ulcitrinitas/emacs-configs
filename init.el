@@ -437,22 +437,14 @@
   ;; Melhora a visualização do buffer de backlinks (se usar Org-roam v2)
   (setq org-roam-node-display-template
         (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag))))
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages
-   '(all-the-icons auto-package-update company-box doom-modeline
-		   doom-themes elixir-mode embark-consult
-		   evil-nerd-commenter flycheck marginalia neotree
-		   orderless org-bullets org-roam rainbow-delimiters
-		   rust-mode toc-org treemacs-evil
-		   treemacs-icons-dired treemacs-magit treemacs-persp
-		   treemacs-projectile treemacs-tab-bar vertico vterm)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
+
+(use-package org-roam-ui
+  :ensure t
+  :after org-roam
+  ;; Opcional: descomente a linha abaixo se quiser que o servidor inicie junto com o Emacs
+  ;; :hook (after-init . org-roam-ui-mode)
+  :config
+  (setq org-roam-ui-sync-theme t          ;; Sincroniza as cores com o seu tema do Emacs
+        org-roam-ui-follow t              ;; O grafo acompanha a nota que você estiver editando
+        org-roam-ui-update-on-save t      ;; Atualiza o grafo automaticamente ao salvar uma nota
+        org-roam-ui-open-on-start t))     ;; Abre a aba no navegador ao iniciar o modo
