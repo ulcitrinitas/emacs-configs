@@ -441,6 +441,7 @@
 (use-package org-roam-ui
   :ensure t
   :after org-roam
+  :bind ("C-c n u" . org-roam-ui-open)
   ;; Opcional: descomente a linha abaixo se quiser que o servidor inicie junto com o Emacs
   ;; :hook (after-init . org-roam-ui-mode)
   :config
