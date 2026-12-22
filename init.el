@@ -412,3 +412,28 @@
   :ensure t
   :hook (org-mode . toc-org-mode)
   )
+
+(use-package org-roam
+  :ensure t
+  :custom
+  ;; Define onde suas notas ficarão salvas
+  (org-roam-directory (file-truename "~/Documentos/roam"))
+  
+  ;; Faz o autocompletar funcionar em qualquer lugar (útil para links)
+  (org-roam-completion-everywhere t)
+  
+  :bind (("C-c n l" . org-roam-buffer-toggle) ;; Abre o painel de backlinks
+         ("C-c n f" . org-roam-node-find)     ;; Busca ou cria uma nota
+         ("C-c n g" . org-roam-graph)         ;; Gera o grafo de conexões
+         ("C-c n i" . org-roam-node-insert)   ;; Insere link para outra nota
+         ("C-c n c" . org-roam-capture)       ;; Captura rápida
+         ;; Opcional: atalho para notas diárias (dailies)
+         ("C-c n j" . org-roam-dailies-capture-today))
+  
+  :config
+  ;; Mantém o banco de dados SQLite atualizado automaticamente ao salvar
+  (org-roam-db-autosync-mode)
+  
+  ;; Melhora a visualização do buffer de backlinks (se usar Org-roam v2)
+  (setq org-roam-node-display-template
+        (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag))))
