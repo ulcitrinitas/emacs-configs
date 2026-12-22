@@ -34,6 +34,7 @@
   - [[#consult][consult]]
   - [[#magit][magit]]
   - [[#forge][forge]]
+  - [[#neotree][neotree]]
   - [[#treemacs][treemacs]]
   - [[#dap-mode][dap mode]]
   - [[#evil-comments][evil comments]]
@@ -526,9 +527,33 @@ Define a função para criar um novo buffer na inicialização
   ;; :after magit)
 #+END_SRC
 
+** neotree
+#+BEGIN_SRC emacs-lisp
+
+(use-package neotree
+  :ensure t
+  :bind ("<f8>" . neotree-toggle) ;; Abre/fecha com a tecla F8
+  :config
+  ;; Mostra ícones se você tiver o pacote 'all-the-icons' instalado,
+  ;; caso contrário, usa setas simples.
+  (setq neo-theme (if (display-graphic-p) 'icons 'arrow))
+  
+  ;; Faz o neotree acompanhar o arquivo do buffer atual
+  (setq neo-smart-open t)
+  
+  ;; Ajusta a largura da janela do neotree
+  (setq neo-window-width 30)
+  
+  ;; Opcional: abre o neotree sempre na raiz do projeto (se usar Projectile)
+  ;; (setq projectile-switch-project-action 'neotree-projectile-action)
+)
+
+#+END_SRC
+
 ** treemacs
 
-#+BEGIN_SRC emacs-lisp
+#+BEGIN_SRC
+emacs-lisp
 
   (use-package treemacs
     :ensure t
