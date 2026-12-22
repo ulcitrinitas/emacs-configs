@@ -68,3 +68,6 @@ history
 .lsp-session-*
 .lsp-session-v1
 
+*.db
+
+
