@@ -344,6 +344,8 @@
   :after company
   :hook (company-mode . company-box-mode))
 
+(setq company-global-modes '(not org-mode))
+
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))
 

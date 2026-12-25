@@ -19,6 +19,7 @@
   - [[#configurações-visuais][Configurações visuais]]
   - [[#rolagem-suave][Rolagem suave]]
   - [[#altera-onde-os-backups-são-armazenados][Altera onde os backups são armazenados]]
+  - [[#separa-o-clipboard-interno-do-externo][Separa o clipboard interno do externo]]
 - [[#modos-embutidos][Modos embutidos]]
   - [[#which-key][which-key]]
 - [[#função-customizada][Função customizada]]
@@ -232,6 +233,21 @@ No Emacs 29+ o `use-package` já é embutido.
     (kept-old-versions 2)
     (delete-old-versions t))
 #+END_SRC
+
+** Separa o clipboard interno do externo
+
+#+begin_src emacs-lisp
+
+;; Copiar para o clipboard do sistema (Ctrl + Shift + C)
+(global-set-key (kbd "C-S-c") 'clipboard-kill-ring-save)
+
+;; Recortar para o clipboard do sistema (Ctrl + Shift + X)
+(global-set-key (kbd "C-S-x") 'clipboard-kill-region)
+
+;; Colar do clipboard do sistema (Ctrl + Shift + V)
+(global-set-key (kbd "C-S-v") 'clipboard-yank)
+
+#+end_src
 
 * Modos embutidos
 
@@ -678,18 +694,22 @@ Desativado. Nota: caso reative, instale `general` ou substitua `general-define-k
 ** Company
 
 #+BEGIN_SRC emacs-lisp
-  (use-package company
-    :hook (after-init . global-company-mode)
-    :custom
-    (company-idle-delay 0.1)               ; Tempo em segundos para abrir o menu
-    (company-minimum-prefix-length 1)      ; Número mínimo de letras para sugerir
-    (company-selection-wrap-around t)      ; Volta ao início ao chegar no fim da lista
-    (company-tooltip-align-annotations t)) ; Alinha anotações à direita no menu
+(use-package company
+  :hook (after-init . global-company-mode)
+  :custom
+  (company-idle-delay 0.1)               ; Tempo em segundos para abrir o menu
+  (company-minimum-prefix-length 1)      ; Número mínimo de letras para sugerir
+  (company-selection-wrap-around t)      ; Volta ao início ao chegar no fim da lista
+  (company-tooltip-align-annotations t)) ; Alinha anotações à direita no menu
 
-  (use-package company-box
-    :if (display-graphic-p)
-    :after company
-    :hook (company-mode . company-box-mode))
+(use-package company-box
+  :if (display-graphic-p)
+  :after company
+  :hook (company-mode . company-box-mode))
+
+(setq company-global-modes '(not org-mode))
+
+
 #+END_SRC
 
 ** Rainbow delimiters
